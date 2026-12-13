@@ -34,7 +34,10 @@ export function PopularFoods() {
   const { ref, isVisible } = useScrollReveal<HTMLDivElement>()
 
   return (
-    <section id="popular" className="relative bg-cafe-cream py-24 lg:py-32">
+    <section
+      id="popular"
+      className="relative overflow-hidden bg-cafe-cream py-24 lg:py-32"
+    >
       {/* Decorative backdrop elements */}
       <div className="pointer-events-none absolute top-0 left-1/4 h-72 w-72 rounded-full bg-cafe-tan/5 blur-[120px]" />
       <div className="pointer-events-none absolute right-1/4 bottom-0 h-72 w-72 rounded-full bg-cafe-brown/5 blur-[120px]" />
