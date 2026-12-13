@@ -5,6 +5,7 @@ import { ScrollToTop } from "@/components/ScrollToTop"
 import { HomePage } from "@/pages/HomePage"
 import { MenuPage } from "@/pages/MenuPage"
 import { ContactPage } from "@/pages/ContactPage"
+import { NotFoundPage } from "@/pages/NotFoundPage"
 
 export function App() {
   return (
@@ -17,6 +18,7 @@ export function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/menu" element={<MenuPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </div>
         <Footer />
