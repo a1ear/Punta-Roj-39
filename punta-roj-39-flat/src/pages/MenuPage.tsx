@@ -144,7 +144,7 @@ export function MenuPage() {
 
           <p className="mt-16 text-center text-sm text-cafe-muted">
             Menu and prices may vary. Ask our team about seasonal specials and
-            daily brews.
+            daily brews. Some photos are illustrative.
           </p>
         </div>
       </section>
@@ -171,6 +171,8 @@ function MenuCard({
   index: number
   isVisible: boolean
 }) {
+  const [imageFailed, setImageFailed] = useState(false)
+
   return (
     <div
       className={`group flex flex-col overflow-hidden rounded-2xl border border-cafe-border/40 bg-cafe-warm-white shadow-[0_2px_16px_rgba(59,35,20,0.03)] transition-all duration-700 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(59,35,20,0.08)] ${
@@ -184,11 +186,16 @@ function MenuCard({
     >
       {/* Image / Placeholder */}
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-cafe-cream-alt/60 to-cafe-cream-alt/20">
-        {item.image ? (
+        {item.image && !imageFailed ? (
           <>
             <img
               src={item.image}
               alt={item.name}
+              width={800}
+              height={600}
+              loading="lazy"
+              decoding="async"
+              onError={() => setImageFailed(true)}
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-cafe-dark/15 via-transparent to-transparent" />

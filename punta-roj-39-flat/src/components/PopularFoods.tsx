@@ -73,6 +73,10 @@ export function PopularFoods() {
                 <img
                   src={food.image}
                   alt={food.name}
+                  width={800}
+                  height={600}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 {/* Subtle dark gradient overlay */}

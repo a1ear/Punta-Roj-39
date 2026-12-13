@@ -20,6 +20,10 @@ export function AboutUs() {
           <div className="relative overflow-hidden rounded-2xl shadow-[0_20px_60px_rgba(59,35,20,0.15)]">
             <img
               src="/images/cafe-interior.jpg"
+              width={1200}
+              height={900}
+              loading="lazy"
+              decoding="async"
               alt="Warm and inviting Roj Café interior with cozy seating and ambient lighting"
               className="h-[400px] w-full object-cover lg:h-[520px]"
             />

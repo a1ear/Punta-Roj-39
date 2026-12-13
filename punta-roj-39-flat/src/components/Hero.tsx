@@ -15,6 +15,11 @@ export function Hero() {
       <div className="absolute inset-0">
         <img
           src="/images/hero-landing.jpg"
+          srcSet="/images/hero-landing-1024.jpg 1024w, /images/hero-landing.jpg 1920w"
+          sizes="100vw"
+          width={1920}
+          height={1080}
+          fetchPriority="high"
           alt="Premium café dining experience with burgers, coffee, and Thai cuisine"
           className="h-full w-full object-cover"
         />

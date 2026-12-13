@@ -10,7 +10,11 @@ export function MenuCTA() {
       <div className="absolute inset-0">
         <img
           src="/images/thai-basil-chicken.jpg"
-          alt="Authentic Thai basil chicken stir-fry with rice and fried egg"
+          alt=""
+          width={1200}
+          height={800}
+          loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover opacity-20"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-cafe-dark/95 via-cafe-dark/85 to-cafe-dark/70" />
@@ -87,6 +91,10 @@ export function MenuCTA() {
               <img
                 src="/images/ayas-ultimate-burger.jpg"
                 alt="Signature burger from Kape Al Vista"
+                width={1000}
+                height={851}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 rounded-full ring-1 ring-white/5" />
