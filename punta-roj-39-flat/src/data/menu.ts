@@ -32,7 +32,7 @@ export const menuItems: MenuItem[] = [
     subcategory: "",
     description: "Beef patty, bacon, tomatoes, lettuce, caramelized onions, cheese, special sauce.",
     price: "₱155",
-    image: "",
+    image: "/images/bacon-cheeseburger.jpg",
   },
   {
     name: "Double Cheeseburger",
@@ -40,7 +40,7 @@ export const menuItems: MenuItem[] = [
     subcategory: "",
     description: "Double beef patty, tomatoes, lettuce, caramelized onions, cheese, special sauce.",
     price: "₱200",
-    image: "",
+    image: "/images/double-cheeseburger.jpg",
   },
   {
     name: "Bacon Double Cheeseburger",
@@ -48,7 +48,7 @@ export const menuItems: MenuItem[] = [
     subcategory: "",
     description: "Double beef patty, bacon, tomatoes, lettuce, caramelized onions, cheese, special sauce.",
     price: "₱230",
-    image: "",
+    image: "/images/bacon-double-cheeseburger.jpg",
   },
   {
     name: "Aya's Ultimate Burger",
@@ -64,7 +64,7 @@ export const menuItems: MenuItem[] = [
     subcategory: "",
     description: "Beef patty, pineapple, tomatoes, lettuce, caramelized onions, cheese, special sauce.",
     price: "₱145",
-    image: "",
+    image: "/images/aloha-cheeseburger.jpg",
   },
 
   // ── Coffee ────────────────────────────────────────────────
@@ -74,7 +74,7 @@ export const menuItems: MenuItem[] = [
     subcategory: "Hot Coffee",
     description: "Smooth espresso layered with steamed milk and a soft crema.",
     price: "₱65",
-    image: "",
+    image: "/images/cafe-latte.jpg",
   },
   {
     name: "Cappuccino",
@@ -82,7 +82,7 @@ export const menuItems: MenuItem[] = [
     subcategory: "Hot Coffee",
     description: "Equal parts espresso, steamed milk and velvety foam.",
     price: "₱65",
-    image: "",
+    image: "/images/cappuccino.jpg",
   },
   {
     name: "Long Black",
@@ -90,7 +90,7 @@ export const menuItems: MenuItem[] = [
     subcategory: "Hot Coffee",
     description: "Double shot poured over hot water for a bold, clean cup.",
     price: "₱50",
-    image: "",
+    image: "/images/long-black.jpg",
   },
   {
     name: "Americano",
@@ -98,7 +98,7 @@ export const menuItems: MenuItem[] = [
     subcategory: "Hot Coffee",
     description: "Espresso lengthened with hot water — light and aromatic.",
     price: "₱50",
-    image: "",
+    image: "/images/americano.jpg",
   },
   {
     name: "Spanish Latte",
@@ -114,7 +114,7 @@ export const menuItems: MenuItem[] = [
     subcategory: "Iced Coffee",
     description: "Rich chocolate and espresso balanced with cold milk.",
     price: "₱130",
-    image: "",
+    image: "/images/mocha-latte.jpg",
   },
   {
     name: "Caramel Macchiato",
@@ -122,7 +122,7 @@ export const menuItems: MenuItem[] = [
     subcategory: "Iced Coffee",
     description: "Vanilla, milk and espresso finished with caramel drizzle.",
     price: "₱130",
-    image: "",
+    image: "/images/caramel-macchiato.jpg",
   },
   {
     name: "Caramel Matcha",
@@ -130,7 +130,7 @@ export const menuItems: MenuItem[] = [
     subcategory: "Non-Coffee",
     description: "Stone-ground matcha with caramel and chilled milk.",
     price: "₱130",
-    image: "",
+    image: "/images/caramel-matcha.jpg",
   },
   {
     name: "Matcha Latte",
@@ -146,7 +146,7 @@ export const menuItems: MenuItem[] = [
     subcategory: "Non-Coffee",
     description: "Traditional Thai iced tea, sweet and fragrant.",
     price: "₱90",
-    image: "",
+    image: "/images/cha-yen.jpg",
   },
   {
     name: "Jasmine Green Tea",
@@ -154,7 +154,7 @@ export const menuItems: MenuItem[] = [
     subcategory: "Non-Coffee",
     description: "Delicate jasmine-scented green tea served chilled.",
     price: "₱90",
-    image: "",
+    image: "/images/jasmine-green-tea.jpg",
   },
   {
     name: "Bottled Water",
@@ -162,7 +162,7 @@ export const menuItems: MenuItem[] = [
     subcategory: "Non-Coffee",
     description: "Purified drinking water.",
     price: "₱20",
-    image: "",
+    image: "/images/bottled-water.jpg",
   },
   {
     name: "Soda",
@@ -170,7 +170,7 @@ export const menuItems: MenuItem[] = [
     subcategory: "Non-Coffee",
     description: "Chilled soft drink.",
     price: "₱25",
-    image: "",
+    image: "/images/soda.jpg",
   },
 
   // ── Thai Cuisine ──────────────────────────────────────────
@@ -196,7 +196,7 @@ export const menuItems: MenuItem[] = [
     subcategory: "Desserts",
     description: "Sweet sticky rice cooked in coconut milk, served with fresh ripe sweet mango slices and sesame seeds.",
     price: "₱159",
-    image: "/images/mango-sticky-rice.png",
+    image: "/images/mango-sticky-rice.jpg",
   },
 ]
 
