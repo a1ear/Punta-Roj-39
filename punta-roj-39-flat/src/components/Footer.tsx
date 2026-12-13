@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import { site } from "@/data/site"
+import { menuCategories, slugify } from "@/data/menu"
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
@@ -113,30 +114,16 @@ export function Footer() {
               Categories
             </h4>
             <ul className="space-y-3">
-              <li>
-                <Link
-                  to="/menu"
-                  className="text-sm text-white/50 transition-colors duration-300 hover:text-white"
-                >
-                  Burgers
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/menu"
-                  className="text-sm text-white/50 transition-colors duration-300 hover:text-white"
-                >
-                  Coffee
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/menu"
-                  className="text-sm text-white/50 transition-colors duration-300 hover:text-white"
-                >
-                  Thai Cuisine
-                </Link>
-              </li>
+              {menuCategories.map((category) => (
+                <li key={category}>
+                  <Link
+                    to={`/menu?category=${slugify(category)}`}
+                    className="text-sm text-white/50 transition-colors duration-300 hover:text-white"
+                  >
+                    {category}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://punta-roj-39-6111.vercel.app/sitemap.xml

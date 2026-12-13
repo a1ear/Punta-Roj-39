@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom"
+import { usePageMeta } from "@/hooks/usePageMeta"
 
 /**
  * Not found — any path the router doesn't know.
@@ -7,6 +8,13 @@ import { Link } from "react-router-dom"
  * this page covers in-app navigation to a path that doesn't exist.
  */
 export function NotFoundPage() {
+  usePageMeta({
+    title: "Page not found | Kape Al Vista",
+    description:
+      "This page doesn't exist. Browse the Kape Al Vista menu or find us in Kabankalan City.",
+    noindex: true,
+  })
+
   return (
     <main>
       <section className="relative overflow-hidden bg-cafe-dark pt-32 pb-20 lg:pt-40 lg:pb-28">

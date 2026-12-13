@@ -1,5 +1,8 @@
 import { useState } from "react"
+import { useSearchParams } from "react-router-dom"
 import { useScrollReveal } from "@/hooks/useScrollReveal"
+import { usePageMeta } from "@/hooks/usePageMeta"
+import { menuJsonLd } from "@/data/structuredData"
 import {
   menuItems,
   menuCategories,
@@ -13,13 +16,30 @@ import type { MenuItem } from "@/data/menu"
  *
  * Dark page hero → category tabs → grouped menu cards.
  * Based on Menu.jsx reference, restyled with the café design system.
+ *
+ * Every category panel is rendered (inactive ones are `hidden`) so
+ * crawlers see the whole menu. `?category=<slug>` picks the open tab.
  */
 export function MenuPage() {
-  const [activeTab, setActiveTab] = useState(menuCategories[0])
+  const [searchParams] = useSearchParams()
+  const requested = categoryFromSlug(searchParams.get("category"))
+  const [activeTab, setActiveTab] = useState(requested)
+  const [lastRequested, setLastRequested] = useState(requested)
   const { ref, isVisible } = useScrollReveal<HTMLDivElement>()
 
-  const groups = groupBySubcategory(menuItems, activeTab)
-  const entries = Object.entries(groups)
+  // A new ?category (e.g. a footer link while already on /menu) switches the tab.
+  if (requested !== lastRequested) {
+    setLastRequested(requested)
+    setActiveTab(requested)
+  }
+
+  usePageMeta({
+    title: "Menu & Prices | Kape Al Vista, Kabankalan City",
+    description:
+      "Full menu with prices in pesos: cheeseburgers, hot and iced coffee, matcha, Thai iced tea, pad thai, Thai basil chicken and mango sticky rice at Kape Al Vista, Kabankalan City.",
+    path: "/menu",
+    jsonLd: [menuJsonLd],
+  })
 
   return (
     <main>
@@ -79,37 +99,48 @@ export function MenuPage() {
             })}
           </div>
 
-          {/* Tab Panels */}
-          <div
-            role="tabpanel"
-            aria-labelledby={`tab-${slugify(activeTab)}`}
-          >
-            {entries.length === 0 ? (
-              <p className="py-12 text-center text-cafe-muted">
-                New dishes are simmering. Check back soon.
-              </p>
-            ) : (
-              entries.map(([sub, items]) => (
-                <div key={sub} className="mb-12 last:mb-0">
-                  {sub !== "" && (
-                    <h2 className="mb-8 font-heading text-2xl font-semibold text-cafe-dark">
-                      {sub}
-                    </h2>
-                  )}
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    {items.map((item, index) => (
-                      <MenuCard
-                        key={item.name}
-                        item={item}
-                        index={index}
-                        isVisible={isVisible}
-                      />
-                    ))}
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
+          {/* Tab Panels — all rendered, inactive ones hidden */}
+          {menuCategories.map((category) => {
+            const id = slugify(category)
+            const entries = Object.entries(
+              groupBySubcategory(menuItems, category)
+            )
+            return (
+              <div
+                key={category}
+                id={`panel-${id}`}
+                role="tabpanel"
+                aria-labelledby={`tab-${id}`}
+                hidden={category !== activeTab}
+              >
+                {entries.length === 0 ? (
+                  <p className="py-12 text-center text-cafe-muted">
+                    New dishes are simmering. Check back soon.
+                  </p>
+                ) : (
+                  entries.map(([sub, items]) => (
+                    <div key={sub} className="mb-12 last:mb-0">
+                      {sub !== "" && (
+                        <h2 className="mb-8 font-heading text-2xl font-semibold text-cafe-dark">
+                          {sub}
+                        </h2>
+                      )}
+                      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        {items.map((item, index) => (
+                          <MenuCard
+                            key={item.name}
+                            item={item}
+                            index={index}
+                            isVisible={isVisible}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            )
+          })}
 
           <p className="mt-16 text-center text-sm text-cafe-muted">
             Menu and prices may vary. Ask our team about seasonal specials and
@@ -118,6 +149,14 @@ export function MenuPage() {
         </div>
       </section>
     </main>
+  )
+}
+
+/** Category name for a ?category slug; unknown or missing → first category. */
+function categoryFromSlug(slug: string | null): string {
+  return (
+    menuCategories.find((category) => slugify(category) === slug) ??
+    menuCategories[0]
   )
 }
 

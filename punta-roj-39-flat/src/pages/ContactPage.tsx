@@ -1,5 +1,6 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal"
 import { site } from "@/data/site"
+import { usePageMeta } from "@/hooks/usePageMeta"
 
 /**
  * Contact page — /contact
@@ -13,6 +14,12 @@ export function ContactPage() {
     useScrollReveal<HTMLDivElement>()
   const { ref: mapRef, isVisible: mapVisible } =
     useScrollReveal<HTMLDivElement>()
+
+  usePageMeta({
+    title: "Hours & Location | Kape Al Vista, Kabankalan City",
+    description: `Find Kape Al Vista at ${site.address.street}, ${site.address.city}, ${site.address.region}. Opening hours, directions and GCash payments. Walk-ins welcome.`,
+    path: "/contact",
+  })
 
   return (
     <main>

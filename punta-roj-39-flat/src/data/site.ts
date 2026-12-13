@@ -8,6 +8,8 @@
 
 export const site = {
   name: "Kape Al Vista",
+  /** Canonical origin, no trailing slash. Used for canonical URLs, OG and JSON-LD. */
+  url: "https://punta-roj-39-6111.vercel.app",
   tagline: "Burgers · Coffee · Thai",
   description:
     "Good food, great coffee, and authentic Thai flavors — made with love for every guest.",
