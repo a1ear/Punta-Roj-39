@@ -177,7 +177,7 @@ export function Footer() {
                   </a>
                 </span>
               </li>
-              <li className="flex items-center gap-3 text-sm text-white/50">
+              <li className="flex items-start gap-3 text-sm text-white/50">
                 <svg
                   width="16"
                   height="16"
@@ -187,12 +187,18 @@ export function Footer() {
                   strokeWidth="1.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="flex-shrink-0 text-cafe-tan/60"
+                  className="mt-0.5 flex-shrink-0 text-cafe-tan/60"
                 >
                   <circle cx="12" cy="12" r="10" />
                   <polyline points="12,6 12,12 16,14" />
                 </svg>
-                <span>Mon – Sun: 10:00 AM – 10:00 PM</span>
+                <span>
+                  {site.hours.map((h) => (
+                    <span key={h.days} className="block">
+                      {h.days}: {h.time}
+                    </span>
+                  ))}
+                </span>
               </li>
             </ul>
           </div>

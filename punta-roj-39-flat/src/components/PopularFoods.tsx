@@ -1,35 +1,27 @@
 import { Link } from "react-router-dom"
 import { useScrollReveal } from "@/hooks/useScrollReveal"
+import { menuItems, slugify } from "@/data/menu"
 
-const foods = [
+/** Best sellers, looked up by name so name, description and price always match menu.ts. */
+const featured = [
   {
-    category: "Burger",
-    name: "Signature Classic Burger",
-    description:
-      "A juicy handcrafted beef patty with fresh lettuce, tomato, onions, and our house sauce.",
-    price: "₱189",
-    image: "/images/classic-cheeseburger.jpg",
+    name: "Classic Cheeseburger",
     badgeColor: "text-[#7D5532] bg-cafe-warm-white/90 border-[#7D5532]/20",
   },
   {
-    category: "Thai Cuisine",
-    name: "Signature Pad Thai",
-    description:
-      "Stir-fried rice noodles with shrimp, tofu, egg, bean sprouts, and our special Pad Thai sauce.",
-    price: "₱219",
-    image: "/images/pad-thai.jpg",
+    name: "Pad Thai",
     badgeColor: "text-[#4F6145] bg-cafe-warm-white/90 border-[#4F6145]/20",
   },
   {
-    category: "Coffee",
-    name: "Signature Latte",
-    description:
-      "Smooth espresso balanced with creamy steamed milk for the perfect cup.",
-    price: "₱149",
-    image: "/images/spanish-latte.jpg",
+    name: "Spanish Latte",
     badgeColor: "text-[#7A5C24] bg-cafe-warm-white/90 border-[#7A5C24]/20",
   },
 ]
+
+const foods = featured.flatMap(({ name, badgeColor }) => {
+  const item = menuItems.find((menuItem) => menuItem.name === name)
+  return item ? [{ ...item, badgeColor }] : []
+})
 
 export function PopularFoods() {
   const { ref, isVisible } = useScrollReveal<HTMLDivElement>()
@@ -115,7 +107,7 @@ export function PopularFoods() {
                     </div>
 
                     <Link
-                      to="/menu"
+                      to={`/menu?category=${slugify(food.category)}`}
                       className="inline-flex items-center gap-2 rounded-lg bg-cafe-brown/5 px-4 py-2.5 text-xs font-semibold tracking-wider text-cafe-brown uppercase transition-all duration-300 group-hover:bg-cafe-brown group-hover:text-white hover:shadow-lg"
                     >
                       View Menu
