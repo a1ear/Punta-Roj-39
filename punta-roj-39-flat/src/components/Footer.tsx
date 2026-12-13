@@ -69,9 +69,9 @@ export function Footer() {
 
           {/* Navigation */}
           <div>
-            <h4 className="mb-5 text-xs font-semibold tracking-[0.2em] text-cafe-tan uppercase">
+            <h2 className="mb-5 text-xs font-semibold tracking-[0.2em] text-cafe-tan uppercase">
               Navigation
-            </h4>
+            </h2>
             <ul className="space-y-3">
               <li>
                 <Link
@@ -110,9 +110,9 @@ export function Footer() {
 
           {/* Categories */}
           <div>
-            <h4 className="mb-5 text-xs font-semibold tracking-[0.2em] text-cafe-tan uppercase">
+            <h2 className="mb-5 text-xs font-semibold tracking-[0.2em] text-cafe-tan uppercase">
               Categories
-            </h4>
+            </h2>
             <ul className="space-y-3">
               {menuCategories.map((category) => (
                 <li key={category}>
@@ -129,9 +129,9 @@ export function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h4 className="mb-5 text-xs font-semibold tracking-[0.2em] text-cafe-tan uppercase">
+            <h2 className="mb-5 text-xs font-semibold tracking-[0.2em] text-cafe-tan uppercase">
               Contact Us
-            </h4>
+            </h2>
             <ul className="space-y-3.5">
               <li className="flex items-start gap-3 text-sm text-white/50">
                 <svg
@@ -202,24 +202,9 @@ export function Footer() {
       {/* Bottom Bar */}
       <div className="border-t border-white/8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-5 sm:flex-row lg:px-8">
-          <p className="text-xs text-white/35">
+          <p className="text-xs text-white/60">
             © {currentYear} {site.name}. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
-            <a
-              href="#"
-              className="text-xs text-white/35 transition-colors hover:text-white/60"
-            >
-              Privacy Policy
-            </a>
-            <span className="text-white/15">|</span>
-            <a
-              href="#"
-              className="text-xs text-white/35 transition-colors hover:text-white/60"
-            >
-              Terms of Service
-            </a>
-          </div>
         </div>
       </div>
     </footer>

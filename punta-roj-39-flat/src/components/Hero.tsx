@@ -10,7 +10,7 @@ export function Hero() {
   }, [])
 
   return (
-    <section id="home" className="relative min-h-screen overflow-hidden">
+    <section id="home" className="relative min-h-svh overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0">
         <img
@@ -29,7 +29,7 @@ export function Hero() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-6 lg:px-8">
+      <div className="relative z-10 mx-auto flex min-h-svh max-w-7xl items-center px-6 lg:px-8">
         <div className="max-w-2xl pb-20 pt-32">
           {/* Eyebrow */}
           <p

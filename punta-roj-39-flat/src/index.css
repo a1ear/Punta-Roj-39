@@ -71,7 +71,7 @@
   --color-cafe-green: #7A8B6F;
   --color-cafe-green-light: #8FA17F;
   --color-cafe-border: #E8DFD3;
-  --color-cafe-muted: #A89682;
+  --color-cafe-muted: #75624F; /* 5.7:1 on warm white, 5.4:1 on cream */
 
   /* Override default shadcn tokens */
   --color-background: var(--color-cafe-cream);
@@ -132,6 +132,23 @@
   ::selection {
     background: #C9A96E40;
     color: var(--color-cafe-dark);
+  }
+}
+
+/* Reduced motion: no movement, no smooth scrolling. Scroll reveals start
+   visible (see useScrollReveal), so nothing waits on an animation. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }
 

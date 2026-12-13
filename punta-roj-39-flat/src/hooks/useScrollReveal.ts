@@ -5,11 +5,17 @@ export function useScrollReveal<T extends HTMLElement>(
   rootMargin = "0px 0px -60px 0px"
 ) {
   const ref = useRef<T>(null)
-  const [isVisible, setIsVisible] = useState(false)
+  // Start visible when motion is reduced or IntersectionObserver is missing,
+  // so content never waits on an animation that won't play.
+  const [isVisible, setIsVisible] = useState(
+    () =>
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+  )
 
   useEffect(() => {
     const element = ref.current
-    if (!element) return
+    if (!element || isVisible) return
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -26,7 +32,7 @@ export function useScrollReveal<T extends HTMLElement>(
     return () => {
       observer.unobserve(element)
     }
-  }, [threshold, rootMargin])
+  }, [threshold, rootMargin, isVisible])
 
   return { ref, isVisible }
 }

@@ -1,4 +1,5 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
+import type { KeyboardEvent } from "react"
 import { useSearchParams } from "react-router-dom"
 import { useScrollReveal } from "@/hooks/useScrollReveal"
 import { usePageMeta } from "@/hooks/usePageMeta"
@@ -26,6 +27,23 @@ export function MenuPage() {
   const [activeTab, setActiveTab] = useState(requested)
   const [lastRequested, setLastRequested] = useState(requested)
   const { ref, isVisible } = useScrollReveal<HTMLDivElement>()
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
+
+  // Arrow keys / Home / End move between tabs (roving tabindex)
+  const handleTabKeyDown = (event: KeyboardEvent, index: number) => {
+    const last = menuCategories.length - 1
+    const targets: Record<string, number> = {
+      ArrowRight: index === last ? 0 : index + 1,
+      ArrowLeft: index === 0 ? last : index - 1,
+      Home: 0,
+      End: last,
+    }
+    const next = targets[event.key]
+    if (next === undefined) return
+    event.preventDefault()
+    setActiveTab(menuCategories[next])
+    tabRefs.current[next]?.focus()
+  }
 
   // A new ?category (e.g. a footer link while already on /menu) switches the tab.
   if (requested !== lastRequested) {
@@ -47,7 +65,7 @@ export function MenuPage() {
       <section className="relative overflow-hidden bg-cafe-dark pt-32 pb-16 lg:pt-40 lg:pb-20">
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-gradient-to-br from-cafe-charcoal/80 via-cafe-dark to-cafe-charcoal/60" />
-          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cafe-tan/20 to-transparent" />
+          <div className="absolute right-0 bottom-0 left-0 h-px bg-gradient-to-r from-transparent via-cafe-tan/20 to-transparent" />
         </div>
         <div className="relative mx-auto max-w-4xl px-6 text-center lg:px-8">
           <p className="mb-3 text-xs font-semibold tracking-[0.3em] text-cafe-tan uppercase">
@@ -71,26 +89,35 @@ export function MenuPage() {
         <div ref={ref} className="mx-auto max-w-7xl px-6 lg:px-8">
           {/* Category Tabs */}
           <div
+            role="tablist"
+            aria-label="Menu categories"
             className={`mb-14 flex flex-wrap justify-center gap-2 transition-all duration-700 ${
               isVisible
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-8"
+                ? "translate-y-0 opacity-100"
+                : "translate-y-8 opacity-0"
             }`}
           >
-            {menuCategories.map((category) => {
+            {menuCategories.map((category, index) => {
               const id = slugify(category)
               const isActive = category === activeTab
               return (
                 <button
                   key={category}
+                  ref={(element) => {
+                    tabRefs.current[index] = element
+                  }}
+                  type="button"
                   id={`tab-${id}`}
                   onClick={() => setActiveTab(category)}
+                  onKeyDown={(event) => handleTabKeyDown(event, index)}
                   role="tab"
                   aria-selected={isActive}
+                  aria-controls={`panel-${id}`}
+                  tabIndex={isActive ? 0 : -1}
                   className={`rounded-lg px-6 py-2.5 text-sm font-semibold tracking-wide transition-all duration-300 ${
                     isActive
                       ? "bg-cafe-brown text-white shadow-[0_4px_16px_rgba(107,66,38,0.25)]"
-                      : "border border-cafe-border bg-cafe-warm-white text-cafe-charcoal/70 hover:text-cafe-brown hover:border-cafe-tan/40"
+                      : "border border-cafe-border bg-cafe-warm-white text-cafe-charcoal/70 hover:border-cafe-tan/40 hover:text-cafe-brown"
                   }`}
                 >
                   {category}
@@ -111,6 +138,7 @@ export function MenuPage() {
                 id={`panel-${id}`}
                 role="tabpanel"
                 aria-labelledby={`tab-${id}`}
+                tabIndex={0}
                 hidden={category !== activeTab}
               >
                 {entries.length === 0 ? (
@@ -173,67 +201,90 @@ function MenuCard({
 }) {
   const [imageFailed, setImageFailed] = useState(false)
 
+  // Outer div carries the staggered reveal; the card inside owns hover,
+  // so the reveal delay never makes hover feel laggy.
   return (
     <div
-      className={`group flex flex-col overflow-hidden rounded-2xl border border-cafe-border/40 bg-cafe-warm-white shadow-[0_2px_16px_rgba(59,35,20,0.03)] transition-all duration-700 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(59,35,20,0.08)] ${
-        isVisible
-          ? "opacity-100 translate-y-0"
-          : "opacity-0 translate-y-12"
+      className={`transition-[opacity,translate] duration-700 ${
+        isVisible ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0"
       }`}
       style={{
         transitionDelay: isVisible ? `${200 + index * 100}ms` : "0ms",
       }}
     >
-      {/* Image / Placeholder */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-cafe-cream-alt/60 to-cafe-cream-alt/20">
-        {item.image && !imageFailed ? (
-          <>
-            <img
-              src={item.image}
-              alt={item.name}
-              width={800}
-              height={600}
-              loading="lazy"
-              decoding="async"
-              onError={() => setImageFailed(true)}
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-cafe-dark/15 via-transparent to-transparent" />
-          </>
-        ) : (
-          <div className="flex h-full w-full items-center justify-center text-cafe-muted/30">
-            {item.category === "Burgers" ? (
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
-                <path d="M3 11h18M3 11c0-3.5 3-6 9-6s9 2.5 9 6M2 13c1-1 2-1 3 0s2 1 3 0 2-1 3 0 2 1 3 0 2-1 3 0 2 1 3 0M3 15h18M4 19h16" />
-              </svg>
-            ) : item.category === "Coffee" ? (
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
-                <path d="M17 8h1a3 3 0 1 1 0 6h-1M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
-                <line x1="6" y1="2" x2="6" y2="4" />
-                <line x1="10" y1="2" x2="10" y2="4" />
-                <line x1="14" y1="2" x2="14" y2="4" />
-              </svg>
-            ) : (
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
-                <path d="M2 10h20M4 10c0 5 3 9 8 9s8-4 8-9M8 4l2 4M16 4l-2 4" />
-              </svg>
-            )}
-          </div>
-        )}
-      </div>
+      <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-cafe-border/40 bg-cafe-warm-white shadow-[0_2px_16px_rgba(59,35,20,0.03)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(59,35,20,0.08)]">
+        {/* Image / Placeholder */}
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-cafe-cream-alt/60 to-cafe-cream-alt/20">
+          {item.image && !imageFailed ? (
+            <>
+              <img
+                src={item.image}
+                alt={item.name}
+                width={800}
+                height={600}
+                loading="lazy"
+                decoding="async"
+                onError={() => setImageFailed(true)}
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-cafe-dark/15 via-transparent to-transparent" />
+            </>
+          ) : (
+            <div className="flex h-full w-full items-center justify-center text-cafe-muted/30">
+              {item.category === "Burgers" ? (
+                <svg
+                  width="48"
+                  height="48"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                >
+                  <path d="M3 11h18M3 11c0-3.5 3-6 9-6s9 2.5 9 6M2 13c1-1 2-1 3 0s2 1 3 0 2-1 3 0 2 1 3 0 2-1 3 0 2 1 3 0M3 15h18M4 19h16" />
+                </svg>
+              ) : item.category === "Coffee" ? (
+                <svg
+                  width="48"
+                  height="48"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                >
+                  <path d="M17 8h1a3 3 0 1 1 0 6h-1M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+                  <line x1="6" y1="2" x2="6" y2="4" />
+                  <line x1="10" y1="2" x2="10" y2="4" />
+                  <line x1="14" y1="2" x2="14" y2="4" />
+                </svg>
+              ) : (
+                <svg
+                  width="48"
+                  height="48"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                >
+                  <path d="M2 10h20M4 10c0 5 3 9 8 9s8-4 8-9M8 4l2 4M16 4l-2 4" />
+                </svg>
+              )}
+            </div>
+          )}
+        </div>
 
-      {/* Content */}
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="mb-1.5 font-heading text-lg font-bold text-cafe-dark transition-colors duration-300 group-hover:text-cafe-brown">
-          {item.name}
-        </h3>
-        <p className="mb-4 flex-1 text-sm leading-relaxed text-cafe-muted">
-          {item.description}
-        </p>
-        <div className="mt-auto border-t border-cafe-border/40 pt-3">
-          <span className="font-heading text-xl font-bold text-cafe-brown">
-            {item.price}
-          </span>
+        {/* Content */}
+        <div className="flex flex-1 flex-col p-5">
+          <h3 className="mb-1.5 font-heading text-lg font-bold text-cafe-dark transition-colors duration-300 group-hover:text-cafe-brown">
+            {item.name}
+          </h3>
+          <p className="mb-4 flex-1 text-sm leading-relaxed text-cafe-muted">
+            {item.description}
+          </p>
+          <div className="mt-auto border-t border-cafe-border/40 pt-3">
+            <span className="font-heading text-xl font-bold text-cafe-brown">
+              {item.price}
+            </span>
+          </div>
         </div>
       </div>
     </div>

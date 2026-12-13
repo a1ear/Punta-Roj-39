@@ -27,7 +27,7 @@ export function ContactPage() {
       <section className="relative overflow-hidden bg-cafe-dark pt-32 pb-16 lg:pt-40 lg:pb-20">
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-gradient-to-br from-cafe-charcoal/80 via-cafe-dark to-cafe-charcoal/60" />
-          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cafe-tan/20 to-transparent" />
+          <div className="absolute right-0 bottom-0 left-0 h-px bg-gradient-to-r from-transparent via-cafe-tan/20 to-transparent" />
         </div>
         <div className="relative mx-auto max-w-4xl px-6 text-center lg:px-8">
           <p className="mb-3 text-xs font-semibold tracking-[0.3em] text-cafe-tan uppercase">
@@ -73,7 +73,7 @@ export function ContactPage() {
               }
               title="Address"
             >
-              <address className="not-italic text-sm leading-relaxed text-cafe-muted">
+              <address className="text-sm leading-relaxed text-cafe-muted not-italic">
                 {site.address.street}
                 <br />
                 {site.address.city}
@@ -141,7 +141,7 @@ export function ContactPage() {
               <p className="text-sm text-cafe-muted">
                 <strong className="text-cafe-dark">GCash Accepted</strong>
                 <br />
-                <span className="text-xs opacity-75">
+                <span className="text-xs">
                   Fast, secure, and convenient cashless payments.
                 </span>
               </p>
@@ -178,16 +178,13 @@ export function ContactPage() {
           </div>
 
           {/* ── HOURS + MAP ─────────────────────────────────────── */}
-          <div
-            ref={mapRef}
-            className="grid grid-cols-1 gap-8 lg:grid-cols-5"
-          >
+          <div ref={mapRef} className="grid grid-cols-1 gap-8 lg:grid-cols-5">
             {/* Hours Card */}
             <div
               className={`flex flex-col rounded-2xl border border-cafe-border/40 bg-cafe-warm-white p-8 transition-all duration-700 lg:col-span-2 ${
                 mapVisible
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-8"
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-8 opacity-0"
               }`}
             >
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-cafe-cream">
@@ -219,9 +216,7 @@ export function ContactPage() {
                     key={h.days}
                     className="flex items-center justify-between text-sm"
                   >
-                    <span className="font-medium text-cafe-dark">
-                      {h.days}
-                    </span>
+                    <span className="font-medium text-cafe-dark">{h.days}</span>
                     <span
                       className={
                         h.time === "Closed"
@@ -273,10 +268,10 @@ export function ContactPage() {
 
             {/* Map */}
             <div
-              className={`overflow-hidden rounded-2xl border border-cafe-border/40 transition-all duration-700 delay-200 lg:col-span-3 ${
+              className={`overflow-hidden rounded-2xl border border-cafe-border/40 transition-all delay-200 duration-700 lg:col-span-3 ${
                 mapVisible
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-8"
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-8 opacity-0"
               }`}
             >
               <iframe
@@ -310,22 +305,23 @@ function InfoCard({
   title: string
   children: React.ReactNode
 }) {
+  // Outer div: staggered reveal. Inner card: hover, with no delay.
   return (
     <div
-      className={`rounded-2xl border border-cafe-border/40 bg-cafe-warm-white p-6 transition-all duration-700 hover:shadow-[0_8px_30px_rgba(59,35,20,0.08)] ${
-        isVisible
-          ? "opacity-100 translate-y-0"
-          : "opacity-0 translate-y-8"
+      className={`transition-[opacity,translate] duration-700 ${
+        isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
       }`}
       style={{ transitionDelay: isVisible ? `${delay}ms` : "0ms" }}
     >
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-cafe-cream">
-        {icon}
+      <div className="h-full rounded-2xl border border-cafe-border/40 bg-cafe-warm-white p-6 transition-shadow duration-300 hover:shadow-[0_8px_30px_rgba(59,35,20,0.08)]">
+        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-cafe-cream">
+          {icon}
+        </div>
+        <h2 className="mb-2 font-heading text-lg font-semibold text-cafe-dark">
+          {title}
+        </h2>
+        {children}
       </div>
-      <h2 className="mb-2 font-heading text-lg font-semibold text-cafe-dark">
-        {title}
-      </h2>
-      {children}
     </div>
   )
 }

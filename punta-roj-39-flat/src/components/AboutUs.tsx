@@ -4,7 +4,7 @@ export function AboutUs() {
   const { ref, isVisible } = useScrollReveal<HTMLDivElement>()
 
   return (
-    <section id="about" className="relative overflow-hidden bg-cafe-cream-alt py-24 lg:py-32">
+    <section id="about" className="relative scroll-mt-20 overflow-hidden bg-cafe-cream-alt py-24 lg:py-32">
       <div
         ref={ref}
         className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-20 lg:px-8"
@@ -24,7 +24,7 @@ export function AboutUs() {
               height={900}
               loading="lazy"
               decoding="async"
-              alt="Warm and inviting Roj Café interior with cozy seating and ambient lighting"
+              alt="Warm and inviting Kape Al Vista interior with cozy seating and ambient lighting"
               className="h-[400px] w-full object-cover lg:h-[520px]"
             />
             {/* Decorative overlay shimmer */}

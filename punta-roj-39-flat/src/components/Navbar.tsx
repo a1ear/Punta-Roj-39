@@ -1,11 +1,13 @@
-import { useState, useEffect } from "react"
-import { Link, useLocation } from "react-router-dom"
+import { useState, useEffect, useRef } from "react"
+import { Link, NavLink } from "react-router-dom"
 import { site } from "@/data/site"
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const location = useLocation()
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  // Dark logo and bars whenever they sit on cream: scrolled bar or open menu.
+  const solid = scrolled || mobileOpen
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,30 +34,21 @@ export function Navbar() {
     }
   }, [mobileOpen])
 
-  // Scroll to hash elements if needed
+  // Esc closes the mobile menu and returns focus to the toggle
   useEffect(() => {
-    if (location.hash) {
-      const element = document.getElementById(location.hash.slice(1))
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: "smooth" })
-        }, 100)
+    if (!mobileOpen) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false)
+        toggleRef.current?.focus()
       }
-    } else {
-      window.scrollTo(0, 0)
     }
-  }, [location])
+    document.addEventListener("keydown", handleKeyDown)
+    return () => document.removeEventListener("keydown", handleKeyDown)
+  }, [mobileOpen])
 
-  const handleLinkClick = (href: string) => {
-    setMobileOpen(false)
-    // If it's a section on the same page
-    if (href.startsWith("#") && location.pathname === "/") {
-      const element = document.getElementById(href.slice(1))
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" })
-      }
-    }
-  }
+  // Scrolling to #hash targets and to the top lives in ScrollToTop.
+  const closeMenu = () => setMobileOpen(false)
 
   return (
     <header
@@ -66,12 +59,13 @@ export function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
+      {/* Above the mobile overlay (z-40) so the toggle stays reachable */}
+      <nav className="relative z-50 mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
         {/* Logo */}
-        <Link to="/" onClick={() => handleLinkClick("#home")} className="group flex items-center gap-3">
+        <Link to="/" onClick={closeMenu} className="group flex items-center gap-3">
           <div
             className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-colors duration-300 ${
-              scrolled ? "border-cafe-brown" : "border-white/60"
+              solid ? "border-cafe-brown" : "border-white/60"
             }`}
           >
             <svg
@@ -79,7 +73,7 @@ export function Navbar() {
               height="20"
               viewBox="0 0 24 24"
               fill="none"
-              stroke={scrolled ? "#6B4226" : "#FFFCF7"}
+              stroke={solid ? "#6B4226" : "#FFFCF7"}
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -95,14 +89,14 @@ export function Navbar() {
           <div>
             <span
               className={`font-heading text-xl font-bold tracking-tight transition-colors duration-300 uppercase ${
-                scrolled ? "text-cafe-dark" : "text-white"
+                solid ? "text-cafe-dark" : "text-white"
               }`}
             >
               {site.name}
             </span>
             <p
               className={`-mt-1 text-[0.6rem] font-medium tracking-[0.2em] uppercase transition-colors duration-300 ${
-                scrolled ? "text-cafe-muted" : "text-white/70"
+                solid ? "text-cafe-muted" : "text-white/70"
               }`}
             >
               {site.tagline}
@@ -113,9 +107,9 @@ export function Navbar() {
         {/* Desktop Nav Links */}
         <ul className="hidden items-center gap-1 lg:flex">
           <li>
-            <Link
+            <NavLink
               to="/"
-              onClick={() => handleLinkClick("#home")}
+              end
               className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 hover:text-cafe-brown ${
                 scrolled
                   ? "text-cafe-charcoal"
@@ -123,12 +117,11 @@ export function Navbar() {
               }`}
             >
               Home
-            </Link>
+            </NavLink>
           </li>
           <li>
             <Link
               to="/#about"
-              onClick={() => handleLinkClick("#about")}
               className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 hover:text-cafe-brown ${
                 scrolled
                   ? "text-cafe-charcoal"
@@ -139,7 +132,7 @@ export function Navbar() {
             </Link>
           </li>
           <li>
-            <Link
+            <NavLink
               to="/menu"
               className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 hover:text-cafe-brown ${
                 scrolled
@@ -148,10 +141,10 @@ export function Navbar() {
               }`}
             >
               Menu
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <Link
+            <NavLink
               to="/contact"
               className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 hover:text-cafe-brown ${
                 scrolled
@@ -160,7 +153,7 @@ export function Navbar() {
               }`}
             >
               Contact
-            </Link>
+            </NavLink>
           </li>
         </ul>
 
@@ -191,37 +184,42 @@ export function Navbar() {
 
         {/* Mobile Hamburger */}
         <button
+          ref={toggleRef}
+          type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
           className={`flex h-10 w-10 items-center justify-center rounded-lg transition-colors lg:hidden ${
-            scrolled
+            solid
               ? "text-cafe-dark hover:bg-cafe-cream-alt"
               : "text-white hover:bg-white/10"
           }`}
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
+          aria-controls="mobile-menu"
         >
           <div className="relative h-5 w-5">
             <span
               className={`absolute left-0 h-[2px] w-5 rounded-full transition-all duration-300 ${
-                scrolled ? "bg-cafe-dark" : "bg-white"
+                solid ? "bg-cafe-dark" : "bg-white"
               } ${mobileOpen ? "top-[9px] rotate-45" : "top-[3px]"}`}
             />
             <span
               className={`absolute left-0 top-[9px] h-[2px] w-5 rounded-full transition-all duration-300 ${
-                scrolled ? "bg-cafe-dark" : "bg-white"
+                solid ? "bg-cafe-dark" : "bg-white"
               } ${mobileOpen ? "opacity-0" : "opacity-100"}`}
             />
             <span
               className={`absolute left-0 h-[2px] w-5 rounded-full transition-all duration-300 ${
-                scrolled ? "bg-cafe-dark" : "bg-white"
+                solid ? "bg-cafe-dark" : "bg-white"
               } ${mobileOpen ? "top-[9px] -rotate-45" : "top-[15px]"}`}
             />
           </div>
         </button>
       </nav>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu Overlay — inert while closed so its links aren't tabbable */}
       <div
+        id="mobile-menu"
+        inert={!mobileOpen}
         className={`fixed inset-0 top-0 z-40 bg-cafe-cream transition-all duration-500 lg:hidden ${
           mobileOpen
             ? "pointer-events-auto opacity-100"
@@ -229,10 +227,11 @@ export function Navbar() {
         }`}
       >
         <div className="flex h-full flex-col items-center justify-center gap-8">
-          <Link
+          <NavLink
             to="/"
-            onClick={() => handleLinkClick("#home")}
-            className="font-heading text-3xl font-semibold text-cafe-dark transition-colors hover:text-cafe-brown animate-fade-in"
+            end
+            onClick={closeMenu}
+            className="font-heading text-3xl font-semibold text-cafe-dark transition-colors hover:text-cafe-brown"
             style={{
               opacity: mobileOpen ? 1 : 0,
               transform: mobileOpen ? "translateY(0)" : "translateY(20px)",
@@ -240,55 +239,55 @@ export function Navbar() {
             }}
           >
             Home
-          </Link>
+          </NavLink>
           <Link
             to="/#about"
-            onClick={() => handleLinkClick("#about")}
-            className="font-heading text-3xl font-semibold text-cafe-dark transition-colors hover:text-cafe-brown animate-fade-in"
+            onClick={closeMenu}
+            className="font-heading text-3xl font-semibold text-cafe-dark transition-colors hover:text-cafe-brown"
             style={{
-              transitionDelay: "80ms",
               opacity: mobileOpen ? 1 : 0,
               transform: mobileOpen ? "translateY(0)" : "translateY(20px)",
-              transition: "opacity 0.4s ease, transform 0.4s ease, color 0.2s ease",
+              transition:
+                "opacity 0.4s ease 80ms, transform 0.4s ease 80ms, color 0.2s ease",
             }}
           >
             About Us
           </Link>
-          <Link
+          <NavLink
             to="/menu"
-            onClick={() => setMobileOpen(false)}
-            className="font-heading text-3xl font-semibold text-cafe-dark transition-colors hover:text-cafe-brown animate-fade-in"
+            onClick={closeMenu}
+            className="font-heading text-3xl font-semibold text-cafe-dark transition-colors hover:text-cafe-brown"
             style={{
-              transitionDelay: "160ms",
               opacity: mobileOpen ? 1 : 0,
               transform: mobileOpen ? "translateY(0)" : "translateY(20px)",
-              transition: "opacity 0.4s ease, transform 0.4s ease, color 0.2s ease",
+              transition:
+                "opacity 0.4s ease 160ms, transform 0.4s ease 160ms, color 0.2s ease",
             }}
           >
             Menu
-          </Link>
-          <Link
+          </NavLink>
+          <NavLink
             to="/contact"
-            onClick={() => setMobileOpen(false)}
-            className="font-heading text-3xl font-semibold text-cafe-dark transition-colors hover:text-cafe-brown animate-fade-in"
+            onClick={closeMenu}
+            className="font-heading text-3xl font-semibold text-cafe-dark transition-colors hover:text-cafe-brown"
             style={{
-              transitionDelay: "240ms",
               opacity: mobileOpen ? 1 : 0,
               transform: mobileOpen ? "translateY(0)" : "translateY(20px)",
-              transition: "opacity 0.4s ease, transform 0.4s ease, color 0.2s ease",
+              transition:
+                "opacity 0.4s ease 240ms, transform 0.4s ease 240ms, color 0.2s ease",
             }}
           >
             Contact
-          </Link>
+          </NavLink>
           <Link
             to="/menu"
-            onClick={() => setMobileOpen(false)}
+            onClick={closeMenu}
             className="mt-4 inline-flex items-center gap-2 rounded-lg bg-cafe-brown px-8 py-3 text-base font-semibold text-white shadow-lg transition-all hover:bg-cafe-brown-hover"
             style={{
-              transitionDelay: "320ms",
               opacity: mobileOpen ? 1 : 0,
               transform: mobileOpen ? "translateY(0)" : "translateY(20px)",
-              transition: "opacity 0.4s ease, transform 0.4s ease, background 0.2s ease",
+              transition:
+                "opacity 0.4s ease 320ms, transform 0.4s ease 320ms, background 0.2s ease",
             }}
           >
             View Menu

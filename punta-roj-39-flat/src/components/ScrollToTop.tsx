@@ -1,13 +1,31 @@
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 import { useLocation } from "react-router-dom"
 
-/** Scrolls to top on every route change so sub-pages start at the top. */
+/**
+ * Scroll position on every navigation:
+ * - a #hash (e.g. /#about) scrolls to that section,
+ * - anything else starts at the top.
+ * Moving to another page jumps instantly; links within the current page
+ * follow the CSS scroll-behavior (smooth, or instant for reduced motion).
+ */
 export function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, search, hash, key } = useLocation()
+  const lastPathname = useRef<string | null>(null)
 
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
+    const samePage = lastPathname.current === pathname
+    lastPathname.current = pathname
+    const behavior: ScrollBehavior = samePage ? "auto" : "instant"
+
+    if (hash) {
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)))
+      if (target) {
+        target.scrollIntoView({ behavior })
+        return
+      }
+    }
+    window.scrollTo({ top: 0, left: 0, behavior })
+  }, [pathname, search, hash, key])
 
   return null
 }
