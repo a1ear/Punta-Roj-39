@@ -54,6 +54,12 @@
   50% { transform: translateY(6px); }
 }
 
+/* Menu tab switch: the incoming panel fades in (opacity only) */
+@keyframes panel-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @theme inline {
   --font-heading: 'Playfair Display', Georgia, serif;
   --font-sans: 'Inter', system-ui, sans-serif;
@@ -105,6 +111,26 @@
   --animate-slide-in-left: slide-in-left 0.7s ease-out both;
   --animate-gentle-float: gentle-float 3s ease-in-out infinite;
   --animate-scroll-bounce: scroll-bounce 2s ease-in-out infinite;
+  --animate-panel-in: panel-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Motion curves. Both ease out with no overshoot.
+   - soft: reveals, hovers, presses (critically damped feel)
+   - sheet: the mobile menu sheet, quick start and long settle */
+:root {
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Buttons, button-styled links and tabs. Colors ease over 200ms; the
+   press scale (active:scale-[0.97]) and hover lifts settle in 100ms.
+   No delay, so hover and press respond on the frame they happen. */
+@utility transition-press {
+  transition-property: color, background-color, border-color, box-shadow,
+    translate, scale;
+  transition-duration: 200ms, 200ms, 200ms, 200ms, 100ms, 100ms;
+  transition-timing-function: var(--ease-out-soft);
+  transition-delay: 0ms;
 }
 
 @layer base {
@@ -120,13 +146,27 @@
 
   body {
     @apply bg-cafe-cream text-cafe-charcoal font-sans;
-    line-height: 1.7;
+    line-height: 1.6;
+    letter-spacing: 0;
   }
 
+  /* Size-specific type: small headings sit at -0.01em, display h1s are
+     tighter and taller-set. Display h2s add tracking-[-0.02em] in markup;
+     uppercase labels open up to +0.08–0.12em. */
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     line-height: 1.2;
     letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -135,8 +175,30 @@
   }
 }
 
-/* Reduced motion: no movement, no smooth scrolling. Scroll reveals start
-   visible (see useScrollReveal), so nothing waits on an animation. */
+@layer components {
+  /* Scroll reveal: opacity + 16px rise, 560ms soft ease-out, no bounce.
+     Stagger comes from --reveal-delay (see revealStyle in
+     useScrollReveal.ts), so the delay lives only on this wrapper and
+     never on the hover state of what's inside. Uses the translate
+     property, so it composes with any transform on children. */
+  .reveal {
+    opacity: 0;
+    translate: 0 16px;
+    transition:
+      opacity 560ms var(--ease-out-soft) var(--reveal-delay, 0ms),
+      translate 560ms var(--ease-out-soft) var(--reveal-delay, 0ms);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* Reduced motion: nothing moves. Reveals, the mobile sheet and menu tab
+   panels become short opacity cross-fades; everything else is instant.
+   Scroll reveals also start visible (useScrollReveal), so content never
+   waits on an animation. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -150,40 +212,49 @@
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }
+
+  .reveal,
+  .mobile-sheet,
+  .mobile-sheet-item {
+    translate: none !important;
+    scale: none !important;
+    transition-property: opacity !important;
+    transition-duration: 150ms !important;
+  }
+
+  [role="tabpanel"] {
+    animation-duration: 150ms !important;
+  }
+
+  .transition-press:active {
+    scale: none !important;
+  }
 }
 
-@layer components {
-  /* Scroll-triggered reveal animation base */
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+/* Reduced transparency: solid navbar, no frosted glass anywhere. */
+@media (prefers-reduced-transparency: reduce) {
+  .nav-material {
+    background-color: var(--color-cafe-cream) !important;
   }
 
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
+  *,
+  *::before,
+  *::after {
+    backdrop-filter: none !important;
+  }
+}
+
+/* More contrast: solid surfaces and visible edges on nav and cards. */
+@media (prefers-contrast: more) {
+  .nav-material {
+    background-color: var(--color-cafe-cream) !important;
+    backdrop-filter: none !important;
+    border-bottom: 1px solid var(--color-cafe-charcoal);
   }
 
-  .reveal-left {
-    opacity: 0;
-    transform: translateX(-40px);
-    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-  }
-
-  .reveal-left.visible {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  .reveal-right {
-    opacity: 0;
-    transform: translateX(40px);
-    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-  }
-
-  .reveal-right.visible {
-    opacity: 1;
-    transform: translateX(0);
+  .surface,
+  [role="tab"] {
+    background-color: var(--color-cafe-warm-white);
+    border-color: var(--color-cafe-muted) !important;
   }
 }

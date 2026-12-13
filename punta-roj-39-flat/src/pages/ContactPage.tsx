@@ -1,4 +1,8 @@
-import { useScrollReveal } from "@/hooks/useScrollReveal"
+import {
+  revealClass,
+  revealStyle,
+  useScrollReveal,
+} from "@/hooks/useScrollReveal"
 import { site } from "@/data/site"
 import { usePageMeta } from "@/hooks/usePageMeta"
 
@@ -30,7 +34,7 @@ export function ContactPage() {
           <div className="absolute right-0 bottom-0 left-0 h-px bg-gradient-to-r from-transparent via-cafe-tan/20 to-transparent" />
         </div>
         <div className="relative mx-auto max-w-4xl px-6 text-center lg:px-8">
-          <p className="mb-3 text-xs font-semibold tracking-[0.3em] text-cafe-tan uppercase">
+          <p className="mb-3 text-xs font-semibold tracking-[0.12em] text-cafe-tan uppercase">
             Say Hello
           </p>
           <h1 className="mb-4 font-heading text-4xl font-bold text-white sm:text-5xl lg:text-6xl">
@@ -54,7 +58,7 @@ export function ContactPage() {
             {/* Address */}
             <InfoCard
               isVisible={cardsVisible}
-              delay={0}
+              index={0}
               icon={
                 <svg
                   width="22"
@@ -87,7 +91,7 @@ export function ContactPage() {
             {/* Phone */}
             <InfoCard
               isVisible={cardsVisible}
-              delay={100}
+              index={1}
               icon={
                 <svg
                   width="22"
@@ -118,7 +122,7 @@ export function ContactPage() {
             {/* Payment */}
             <InfoCard
               isVisible={cardsVisible}
-              delay={200}
+              index={2}
               icon={
                 <svg
                   width="22"
@@ -150,7 +154,7 @@ export function ContactPage() {
             {/* Social */}
             <InfoCard
               isVisible={cardsVisible}
-              delay={300}
+              index={3}
               icon={
                 <svg
                   width="22"
@@ -181,11 +185,8 @@ export function ContactPage() {
           <div ref={mapRef} className="grid grid-cols-1 gap-8 lg:grid-cols-5">
             {/* Hours Card */}
             <div
-              className={`flex flex-col rounded-2xl border border-cafe-border/40 bg-cafe-warm-white p-8 transition-all duration-700 lg:col-span-2 ${
-                mapVisible
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-8 opacity-0"
-              }`}
+              className={`surface flex flex-col rounded-2xl border border-cafe-border/40 bg-cafe-warm-white p-8 lg:col-span-2 ${revealClass(mapVisible)}`}
+              style={revealStyle(0)}
             >
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-cafe-cream">
                 <svg
@@ -247,9 +248,9 @@ export function ContactPage() {
                 href={site.maps_direction}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-auto inline-flex w-fit items-center gap-2 rounded-lg bg-cafe-brown px-6 py-3 text-sm font-semibold text-white shadow-[0_4px_16px_rgba(107,66,38,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-cafe-brown-hover hover:shadow-[0_6px_24px_rgba(107,66,38,0.35)]"
+                className="mt-auto inline-flex w-fit items-center gap-2 rounded-lg bg-cafe-brown px-6 py-3 text-sm font-semibold text-white shadow-[0_4px_16px_rgba(107,66,38,0.25)] transition-press hover:-translate-y-0.5 hover:bg-cafe-brown-hover hover:shadow-[0_6px_24px_rgba(107,66,38,0.35)] active:translate-y-0 active:scale-[0.97]"
               >
-                Get Directions
+                Get directions
                 <svg
                   width="14"
                   height="14"
@@ -268,11 +269,8 @@ export function ContactPage() {
 
             {/* Map */}
             <div
-              className={`overflow-hidden rounded-2xl border border-cafe-border/40 transition-all delay-200 duration-700 lg:col-span-3 ${
-                mapVisible
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-8 opacity-0"
-              }`}
+              className={`surface overflow-hidden rounded-2xl border border-cafe-border/40 lg:col-span-3 ${revealClass(mapVisible)}`}
+              style={revealStyle(1)}
             >
               <iframe
                 src={site.map_embed}
@@ -294,26 +292,21 @@ export function ContactPage() {
 
 function InfoCard({
   isVisible,
-  delay,
+  index,
   icon,
   title,
   children,
 }: {
   isVisible: boolean
-  delay: number
+  index: number
   icon: React.ReactNode
   title: string
   children: React.ReactNode
 }) {
   // Outer div: staggered reveal. Inner card: hover, with no delay.
   return (
-    <div
-      className={`transition-[opacity,translate] duration-700 ${
-        isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-      }`}
-      style={{ transitionDelay: isVisible ? `${delay}ms` : "0ms" }}
-    >
-      <div className="h-full rounded-2xl border border-cafe-border/40 bg-cafe-warm-white p-6 transition-shadow duration-300 hover:shadow-[0_8px_30px_rgba(59,35,20,0.08)]">
+    <div className={revealClass(isVisible)} style={revealStyle(index)}>
+      <div className="surface h-full rounded-2xl border border-cafe-border/40 bg-cafe-warm-white p-6 transition-shadow duration-300 hover:shadow-[0_8px_30px_rgba(59,35,20,0.08)]">
         <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-cafe-cream">
           {icon}
         </div>

@@ -1,7 +1,11 @@
 import { useRef, useState } from "react"
 import type { KeyboardEvent } from "react"
 import { useSearchParams } from "react-router-dom"
-import { useScrollReveal } from "@/hooks/useScrollReveal"
+import {
+  revealClass,
+  revealStyle,
+  useScrollReveal,
+} from "@/hooks/useScrollReveal"
 import { usePageMeta } from "@/hooks/usePageMeta"
 import { menuJsonLd } from "@/data/structuredData"
 import {
@@ -68,7 +72,7 @@ export function MenuPage() {
           <div className="absolute right-0 bottom-0 left-0 h-px bg-gradient-to-r from-transparent via-cafe-tan/20 to-transparent" />
         </div>
         <div className="relative mx-auto max-w-4xl px-6 text-center lg:px-8">
-          <p className="mb-3 text-xs font-semibold tracking-[0.3em] text-cafe-tan uppercase">
+          <p className="mb-3 text-xs font-semibold tracking-[0.12em] text-cafe-tan uppercase">
             Our Offerings
           </p>
           <h1 className="mb-4 font-heading text-4xl font-bold text-white sm:text-5xl lg:text-6xl">
@@ -91,11 +95,8 @@ export function MenuPage() {
           <div
             role="tablist"
             aria-label="Menu categories"
-            className={`mb-14 flex flex-wrap justify-center gap-2 transition-all duration-700 ${
-              isVisible
-                ? "translate-y-0 opacity-100"
-                : "translate-y-8 opacity-0"
-            }`}
+            className={`mb-14 flex flex-wrap justify-center gap-2 ${revealClass(isVisible)}`}
+            style={revealStyle(0)}
           >
             {menuCategories.map((category, index) => {
               const id = slugify(category)
@@ -114,13 +115,20 @@ export function MenuPage() {
                   aria-selected={isActive}
                   aria-controls={`panel-${id}`}
                   tabIndex={isActive ? 0 : -1}
-                  className={`rounded-lg px-6 py-2.5 text-sm font-semibold tracking-wide transition-all duration-300 ${
+                  className={`relative rounded-lg border px-6 py-2.5 text-sm font-semibold transition-press active:scale-[0.97] ${
                     isActive
-                      ? "bg-cafe-brown text-white shadow-[0_4px_16px_rgba(107,66,38,0.25)]"
-                      : "border border-cafe-border bg-cafe-warm-white text-cafe-charcoal/70 hover:border-cafe-tan/40 hover:text-cafe-brown"
+                      ? "border-cafe-brown text-white"
+                      : "border-cafe-border bg-cafe-warm-white text-cafe-charcoal/70 hover:border-cafe-tan/40 hover:text-cafe-brown"
                   }`}
                 >
-                  {category}
+                  {/* Active indicator cross-fades between tabs (opacity + scale) */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -inset-px rounded-lg bg-cafe-brown shadow-[0_4px_16px_rgba(107,66,38,0.25)] transition-[opacity,scale] duration-200 ease-(--ease-out-soft) ${
+                      isActive ? "scale-100 opacity-100" : "scale-95 opacity-0"
+                    }`}
+                  />
+                  <span className="relative">{category}</span>
                 </button>
               )
             })}
@@ -140,6 +148,7 @@ export function MenuPage() {
                 aria-labelledby={`tab-${id}`}
                 tabIndex={0}
                 hidden={category !== activeTab}
+                className="animate-panel-in"
               >
                 {entries.length === 0 ? (
                   <p className="py-12 text-center text-cafe-muted">
@@ -204,15 +213,8 @@ function MenuCard({
   // Outer div carries the staggered reveal; the card inside owns hover,
   // so the reveal delay never makes hover feel laggy.
   return (
-    <div
-      className={`transition-[opacity,translate] duration-700 ${
-        isVisible ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0"
-      }`}
-      style={{
-        transitionDelay: isVisible ? `${200 + index * 100}ms` : "0ms",
-      }}
-    >
-      <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-cafe-border/40 bg-cafe-warm-white shadow-[0_2px_16px_rgba(59,35,20,0.03)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(59,35,20,0.08)]">
+    <div className={revealClass(isVisible)} style={revealStyle(index + 1)}>
+      <div className="surface group flex h-full flex-col overflow-hidden rounded-2xl border border-cafe-border/40 bg-cafe-warm-white shadow-[0_2px_16px_rgba(59,35,20,0.03)] transition-[translate,box-shadow] duration-300 ease-(--ease-out-soft) hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(59,35,20,0.08)]">
         {/* Image / Placeholder */}
         <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-cafe-cream-alt/60 to-cafe-cream-alt/20">
           {item.image && !imageFailed ? (

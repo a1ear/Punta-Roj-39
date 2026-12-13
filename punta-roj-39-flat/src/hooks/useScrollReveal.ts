@@ -1,4 +1,15 @@
 import { useEffect, useRef, useState } from "react"
+import type { CSSProperties } from "react"
+
+/** Class for a scroll-reveal wrapper (see .reveal in index.css). */
+export function revealClass(isVisible: boolean): string {
+  return isVisible ? "reveal is-visible" : "reveal"
+}
+
+/** Stagger for the nth revealed item: 70ms steps, capped at the 6th item. */
+export function revealStyle(index: number): CSSProperties {
+  return { "--reveal-delay": `${Math.min(index, 5) * 70}ms` } as CSSProperties
+}
 
 export function useScrollReveal<T extends HTMLElement>(
   threshold = 0.15,

@@ -1,26 +1,33 @@
 import { Link } from "react-router-dom"
-import { useScrollReveal } from "@/hooks/useScrollReveal"
+import {
+  revealClass,
+  revealStyle,
+  useScrollReveal,
+} from "@/hooks/useScrollReveal"
 import { menuItems, slugify } from "@/data/menu"
 
 /** Best sellers, looked up by name so name, description and price always match menu.ts. */
 const featured = [
   {
     name: "Classic Cheeseburger",
+    cta: "More burgers",
     badgeColor: "text-[#7D5532] bg-cafe-warm-white/90 border-[#7D5532]/20",
   },
   {
     name: "Pad Thai",
+    cta: "More Thai dishes",
     badgeColor: "text-[#4F6145] bg-cafe-warm-white/90 border-[#4F6145]/20",
   },
   {
     name: "Spanish Latte",
+    cta: "More coffee",
     badgeColor: "text-[#7A5C24] bg-cafe-warm-white/90 border-[#7A5C24]/20",
   },
 ]
 
-const foods = featured.flatMap(({ name, badgeColor }) => {
+const foods = featured.flatMap(({ name, cta, badgeColor }) => {
   const item = menuItems.find((menuItem) => menuItem.name === name)
-  return item ? [{ ...item, badgeColor }] : []
+  return item ? [{ ...item, cta, badgeColor }] : []
 })
 
 export function PopularFoods() {
@@ -35,14 +42,13 @@ export function PopularFoods() {
       <div ref={ref} className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Section Header */}
         <div
-          className={`mb-16 flex flex-col items-center text-center transition-all duration-1000 ${
-            isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-          }`}
+          className={`mb-16 flex flex-col items-center text-center ${revealClass(isVisible)}`}
+          style={revealStyle(0)}
         >
-          <span className="mb-3 block text-xs font-semibold tracking-[0.3em] text-cafe-brown uppercase">
+          <span className="mb-3 block text-xs font-semibold tracking-[0.12em] text-cafe-brown uppercase">
             Popular Foods
           </span>
-          <h2 className="relative inline-block font-heading text-4xl font-bold text-cafe-dark sm:text-5xl">
+          <h2 className="relative inline-block font-heading text-4xl font-bold tracking-[-0.02em] text-cafe-dark sm:text-5xl">
             Our Best Sellers
             <span className="absolute -bottom-3 left-1/2 h-[2px] w-12 -translate-x-1/2 bg-cafe-tan" />
           </h2>
@@ -54,16 +60,10 @@ export function PopularFoods() {
             // Outer div: staggered reveal. Inner card: hover, with no delay.
             <div
               key={food.name}
-              className={`transition-[opacity,translate] duration-700 ${
-                isVisible
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-12 opacity-0"
-              }`}
-              style={{
-                transitionDelay: isVisible ? `${150 * index}ms` : "0ms",
-              }}
+              className={revealClass(isVisible)}
+              style={revealStyle(index + 1)}
             >
-              <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-cafe-border/30 bg-cafe-warm-white shadow-[0_4px_30px_rgba(59,35,20,0.02)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(59,35,20,0.06)]">
+              <div className="surface group flex h-full flex-col overflow-hidden rounded-2xl border border-cafe-border/30 bg-cafe-warm-white shadow-[0_4px_30px_rgba(59,35,20,0.02)] transition-[translate,box-shadow] duration-300 ease-(--ease-out-soft) hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(59,35,20,0.06)]">
                 {/* Image Container with Custom Zoom effect */}
                 <div className="relative aspect-[4/3] w-full overflow-hidden">
                   <img
@@ -80,7 +80,7 @@ export function PopularFoods() {
 
                   {/* Category Badge - Modern pill style */}
                   <span
-                    className={`absolute top-4 left-4 rounded-full border px-3.5 py-1 text-[0.65rem] font-bold tracking-wider uppercase backdrop-blur-sm ${food.badgeColor}`}
+                    className={`absolute top-4 left-4 rounded-full border px-3.5 py-1 text-[0.65rem] font-bold tracking-[0.08em] uppercase backdrop-blur-sm ${food.badgeColor}`}
                   >
                     {food.category}
                   </span>
@@ -98,7 +98,7 @@ export function PopularFoods() {
                   {/* Footer Section */}
                   <div className="mt-auto flex items-center justify-between border-t border-cafe-border/30 pt-5">
                     <div>
-                      <span className="mb-0.5 block text-[10px] tracking-wider text-cafe-muted uppercase">
+                      <span className="mb-0.5 block text-[10px] tracking-[0.08em] text-cafe-muted uppercase">
                         Price
                       </span>
                       <span className="font-heading text-2xl font-bold text-cafe-dark">
@@ -108,9 +108,9 @@ export function PopularFoods() {
 
                     <Link
                       to={`/menu?category=${slugify(food.category)}`}
-                      className="inline-flex items-center gap-2 rounded-lg bg-cafe-brown/5 px-4 py-2.5 text-xs font-semibold tracking-wider text-cafe-brown uppercase transition-all duration-300 group-hover:bg-cafe-brown group-hover:text-white hover:shadow-lg"
+                      className="inline-flex items-center gap-2 rounded-lg bg-cafe-brown/5 px-4 py-2.5 text-xs font-semibold tracking-[0.08em] text-cafe-brown uppercase transition-press group-hover:bg-cafe-brown group-hover:text-white hover:shadow-lg active:scale-[0.97]"
                     >
-                      View Menu
+                      {food.cta}
                       <svg
                         width="12"
                         height="12"

@@ -33,10 +33,10 @@ export function Footer() {
                 </svg>
               </div>
               <div>
-                <span className="font-heading text-lg font-bold tracking-tight text-white uppercase">
+                <span className="font-heading text-lg font-bold tracking-[0.04em] text-white uppercase">
                   {site.name}
                 </span>
-                <p className="-mt-0.5 text-[0.55rem] font-medium tracking-[0.2em] text-cafe-tan uppercase">
+                <p className="-mt-0.5 text-[0.55rem] font-medium tracking-[0.12em] text-cafe-tan uppercase">
                   {site.tagline}
                 </p>
               </div>
@@ -52,7 +52,7 @@ export function Footer() {
                 href={site.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-white/50 transition-all duration-300 hover:bg-cafe-brown hover:text-white"
+                className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-white/60 transition-press hover:bg-cafe-brown hover:text-white active:scale-[0.97]"
                 aria-label="Facebook"
               >
                 <svg
@@ -69,7 +69,7 @@ export function Footer() {
 
           {/* Navigation */}
           <div>
-            <h2 className="mb-5 text-xs font-semibold tracking-[0.2em] text-cafe-tan uppercase">
+            <h2 className="mb-5 text-xs font-semibold tracking-[0.12em] text-cafe-tan uppercase">
               Navigation
             </h2>
             <ul className="space-y-3">
@@ -110,7 +110,7 @@ export function Footer() {
 
           {/* Categories */}
           <div>
-            <h2 className="mb-5 text-xs font-semibold tracking-[0.2em] text-cafe-tan uppercase">
+            <h2 className="mb-5 text-xs font-semibold tracking-[0.12em] text-cafe-tan uppercase">
               Categories
             </h2>
             <ul className="space-y-3">
@@ -129,7 +129,7 @@ export function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h2 className="mb-5 text-xs font-semibold tracking-[0.2em] text-cafe-tan uppercase">
+            <h2 className="mb-5 text-xs font-semibold tracking-[0.12em] text-cafe-tan uppercase">
               Contact Us
             </h2>
             <ul className="space-y-3.5">
