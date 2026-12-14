@@ -18,7 +18,13 @@ export function ScrollToTop() {
     const behavior: ScrollBehavior = samePage ? "auto" : "instant"
 
     if (hash) {
-      const target = document.getElementById(decodeURIComponent(hash.slice(1)))
+      let id = hash.slice(1)
+      try {
+        id = decodeURIComponent(id)
+      } catch {
+        // Malformed escape (e.g. "#%"): keep the raw id instead of crashing the app.
+      }
+      const target = document.getElementById(id)
       if (target) {
         target.scrollIntoView({ behavior })
         return
