@@ -34,11 +34,18 @@ export function Navbar() {
     return () => window.removeEventListener("resize", handleResize)
   }, [])
 
-  // Prevent body scroll when mobile menu open
+  // While the mobile menu is open: no body scroll, and the page behind it is
+  // inert so keyboard focus can't slip onto hidden content.
   useEffect(() => {
+    const behind = [
+      document.querySelector("main"),
+      document.getElementById("footer"),
+    ]
     document.body.style.overflow = mobileOpen ? "hidden" : ""
+    behind.forEach((el) => el?.toggleAttribute("inert", mobileOpen))
     return () => {
       document.body.style.overflow = ""
+      behind.forEach((el) => el?.removeAttribute("inert"))
     }
   }, [mobileOpen])
 
@@ -233,7 +240,10 @@ export function Navbar() {
             : "pointer-events-none -translate-y-2 scale-[0.96] opacity-0"
         }`}
       >
-        <div className="flex h-full flex-col items-center justify-center gap-8">
+        <nav
+          aria-label="Mobile"
+          className="flex h-full flex-col items-center justify-center gap-8"
+        >
           {navLinks.map((link, index) => {
             const className =
               "mobile-sheet-item font-heading text-3xl font-semibold tracking-[-0.01em] text-cafe-dark decoration-cafe-brown decoration-2 underline-offset-8 transition-[opacity,translate,color] duration-300 ease-(--ease-sheet) hover:text-cafe-brown aria-[current=page]:text-cafe-brown aria-[current=page]:underline"
@@ -281,7 +291,7 @@ export function Navbar() {
               <path d="m12 5 7 7-7 7" />
             </svg>
           </Link>
-        </div>
+        </nav>
       </div>
     </>
   )
