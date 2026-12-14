@@ -12,9 +12,9 @@ import { usePageMeta } from "@/hooks/usePageMeta"
  */
 export function HomePage() {
   usePageMeta({
-    title: "Kape Al Vista | Burgers, Coffee & Thai Food in Kabankalan City",
+    title: "Kape Al Vista (Punta Roj 39) | Kabankalan City Cafe",
     description:
-      "Handcrafted burgers, espresso and iced coffee, and Thai dishes like pad thai at Kape Al Vista on Rojas Street, Kabankalan City, Negros Occidental. Walk-ins welcome.",
+      "Kape Al Vista (Punta Roj 39) is a Kabankalan City cafe on Rojas Street serving handcrafted burgers, Thai food, espresso, iced coffee and Vietnamese coffee. Walk-ins welcome.",
     path: "/",
   })
 

@@ -47,9 +47,7 @@ function openingHours() {
     const [opens, closes] = time.split(/\s*[–-]\s*/).map(to24h)
     const dayOfWeek = expandDays(days)
     if (!opens || !closes || dayOfWeek.length === 0) return []
-    return [
-      { "@type": "OpeningHoursSpecification", dayOfWeek, opens, closes },
-    ]
+    return [{ "@type": "OpeningHoursSpecification", dayOfWeek, opens, closes }]
   })
 }
 
@@ -63,7 +61,10 @@ export const restaurantJsonLd = {
   "@type": "Restaurant",
   "@id": absoluteUrl("/#restaurant"),
   name: site.name,
+  alternateName: ["Punta Roj 39", "Punta Rojas"],
   description: site.description,
+  keywords:
+    "Kape Al Vista, Punta Roj 39, Punta Rojas, Kabankalan City cafe, burgers, Thai food, coffee, Vietnamese coffee",
   url: absoluteUrl("/"),
   image: absoluteUrl("/images/og-image.jpg"),
   address: {

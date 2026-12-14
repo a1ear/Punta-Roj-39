@@ -56,9 +56,9 @@ export function MenuPage() {
   }
 
   usePageMeta({
-    title: "Menu & Prices | Kape Al Vista, Kabankalan City",
+    title: "Menu & Prices | Kape Al Vista (Punta Roj 39), Kabankalan City",
     description:
-      "Full menu with prices in pesos: cheeseburgers, hot and iced coffee, matcha, Thai iced tea, pad thai, Thai basil chicken and mango sticky rice at Kape Al Vista, Kabankalan City.",
+      "Full menu with prices in pesos: burgers, hot and iced coffee, matcha, Thai iced tea and Thai food like pad thai and mango sticky rice at Kape Al Vista (Punta Roj 39), a Kabankalan City cafe.",
     path: "/menu",
     jsonLd: [menuJsonLd],
   })

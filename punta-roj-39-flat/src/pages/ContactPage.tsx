@@ -20,7 +20,7 @@ export function ContactPage() {
     useScrollReveal<HTMLDivElement>()
 
   usePageMeta({
-    title: "Hours & Location | Kape Al Vista, Kabankalan City",
+    title: "Hours & Location | Kape Al Vista (Punta Roj 39), Kabankalan City",
     description: `Find Kape Al Vista at ${site.address.street}, ${site.address.city}, ${site.address.region}. Opening hours, directions and GCash payments. Walk-ins welcome.`,
     path: "/contact",
   })
